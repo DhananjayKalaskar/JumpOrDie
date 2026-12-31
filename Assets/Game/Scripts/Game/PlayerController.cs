@@ -25,6 +25,15 @@ namespace JumpOrDie.Game
                 visualAnimator = GetComponentInChildren<Animator>();
             }
 
+            if (visualAnimator != null)
+            {
+                visualAnimator.ResetTrigger("Jump");
+                visualAnimator.ResetTrigger("Land");
+                visualAnimator.ResetTrigger("Fall");
+                visualAnimator.Play("Player_Idle", 0, 0f);
+                visualAnimator.Update(0f);
+            }
+
             gridX = startX;
             gridZ = startZ;
             isJumping = false;

@@ -239,6 +239,7 @@ GameObject:
   - component: {fileID: 1397810274}
   - component: {fileID: 1397810275}
   - component: {fileID: 1397810276}
+  - component: {fileID: 1397810277}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -279,6 +280,7 @@ MonoBehaviour:
   scoreManager: {fileID: 1397810274}
   uiManager: {fileID: 0}
   audioManager: {fileID: 1397810276}
+  effects: {fileID: 1397810277}
 --- !u!4 &1397810273
 Transform:
   m_ObjectHideFlags: 0
@@ -331,15 +333,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb418c166dfc0a1459a68807f2209dcf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  music: {fileID: 8300000, guid: 8e59aa5e0cf0a4b4c8f25a4161e38a06, type: 3}
-  jump: {fileID: 8300000, guid: 0da636856ccc5364795e00ec3da9e1bb, type: 3}
-  land: {fileID: 8300000, guid: 60ab66d29d3ec6d4597d7e22219c9e9c, type: 3}
-  crack: {fileID: 8300000, guid: b79ef493a9d46a246b79c5e0e8314e4f, type: 3}
-  fall: {fileID: 8300000, guid: f26dcf7188907bf4d9698991c8679ea5, type: 3}
-  repair: {fileID: 8300000, guid: c7a814cf6c93cc949b783000d7ec723b, type: 3}
-  gameOver: {fileID: 8300000, guid: 95a54fa7077c47241aef7755a6ce9e57, type: 3}
-  newBest: {fileID: 8300000, guid: d8108e0fff480264396d075c9c10791a, type: 3}
-  button: {fileID: 8300000, guid: 193ba60f434e0a349842a234bde7f404, type: 3}
+  music: {fileID: 8300000, guid: 80751a4e6284069468cea43663ab7369, type: 3}
+  jump: {fileID: 8300000, guid: 9d69918858732194d9d10b436f0c93f1, type: 3}
+  land: {fileID: 8300000, guid: c82e00373c0626c4e93758f9b45062df, type: 3}
+  crack: {fileID: 8300000, guid: 52a750876e0235d468d1543e77661293, type: 3}
+  fall: {fileID: 8300000, guid: e4b1c9961ff7a2041b0d744214a6ef36, type: 3}
+  repair: {fileID: 8300000, guid: 78b851484ecb74d42a406c4db810604a, type: 3}
+  gameOver: {fileID: 8300000, guid: 781ea19593b1a384ca2eedac53d2d28d, type: 3}
+  newBest: {fileID: 8300000, guid: 5d7b8a75fc689964680db4636ec806aa, type: 3}
+  button: {fileID: 8300000, guid: 656ab701a8242934d8b19a19e2aac357, type: 3}
+--- !u!114 &1397810277
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1397810271}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e4f782815c2ca143abc43a4f88b900e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  confetti: {fileID: 1052779736570657280, guid: 6d52999cfa9d37a40918bce365cfd980, type: 3}
+  landingDust: {fileID: 5851075148447372000, guid: c6aa1adc232c12f4ca712605de9e13b1, type: 3}
+  tileDebris: {fileID: 3457801420174698758, guid: 643dbe3dab4cd254883025372290204e, type: 3}
+  repairSparkle: {fileID: 5103261361667698975, guid: dfbecd5d0738a4b41b49126a9ed656c2, type: 3}
 --- !u!1 &2034710561
 GameObject:
   m_ObjectHideFlags: 0

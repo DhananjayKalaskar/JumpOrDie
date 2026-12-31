@@ -147,6 +147,11 @@ namespace JumpOrDie.Game
             }
 
             PlayVisual("Fall");
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.Effects.PlayDebris(transform.position);
+            }
+
             if (tileCollider != null)
             {
                 tileCollider.enabled = false;

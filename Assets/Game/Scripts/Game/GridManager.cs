@@ -17,6 +17,7 @@ namespace JumpOrDie.Game
         public Bounds WorldBounds => new Bounds(
             transform.position + Vector3.up * 0.8f,
             new Vector3(gridSize * spacing, 2.4f, gridSize * spacing));
+        public Vector3 PlayerPosition => player != null ? player.transform.position : transform.position;
 
         private void Start()
         {
@@ -94,9 +95,12 @@ namespace JumpOrDie.Game
             }
 
             GameManager.Instance.AddPoint();
+            GameManager.Instance.Effects.PlayDust(PlayerPosition);
+            GameManager.Instance.Effects.PlayConfetti(PlayerPosition, 0.6f);
             bool landedOnRepair = tile.IsRepairTile;
             if (landedOnRepair)
             {
+                GameManager.Instance.Effects.PlaySparkle(PlayerPosition);
                 GameManager.Instance.PlayRepairSound();
                 RestoreGrid();
                 tile = tiles[tile.GridX, tile.GridZ];

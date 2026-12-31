@@ -39,10 +39,13 @@ namespace JumpOrDie.Game
         [SerializeField] private ScoreManager scoreManager;
         [SerializeField] private UIManager uiManager;
         [SerializeField] private AudioManager audioManager;
+        [SerializeField] private EffectsManager effects;
 
         public static GameManager Instance { get; private set; }
+        public EffectsManager Effects => effects;
         public bool IsGameActive { get; private set; }
         public int SelectedDifficulty => selectedDifficulty;
+        private bool celebratedBest;
         public string CurrentDifficultyName => GetDifficulty().difficultyName;
         public float CurrentBreakDelay
         {
@@ -111,6 +114,8 @@ namespace JumpOrDie.Game
             scoreManager.ResetScore();
             grid.RestartGrid();
             uiManager.ShowHud();
+            celebratedBest = false;
+            effects.PlayConfetti(grid.transform.position + Vector3.up * 2f, 2f);
         }
 
         public void RestartGame()
@@ -134,6 +139,7 @@ namespace JumpOrDie.Game
             }
 
             IsGameActive = false;
+            effects.PlayConfetti(grid.PlayerPosition, 1.2f);
             PlayGameOverSound();
             uiManager.ShowGameOver();
         }
@@ -145,7 +151,12 @@ namespace JumpOrDie.Game
             scoreManager.AddPoint(difficultyName);
             if (scoreManager.CurrentScore > previousBest)
             {
-                PlayNewBestSound();
+                if (!celebratedBest)
+                {
+                    celebratedBest = true;
+                    effects.PlayConfetti(grid.PlayerPosition + Vector3.up, 2.5f);
+                    PlayNewBestSound();
+                }
             }
 
             uiManager.RefreshScores();
