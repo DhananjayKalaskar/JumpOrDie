@@ -73,3 +73,11 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+
+# Others File
+.cursor/
+.vscode/
+FIX_PROMPT.md
+PHASE_PROMPTS.md
+REARCHITECT_PROMPT.md
