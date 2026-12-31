@@ -80,7 +80,7 @@ PlayerSettings:
   androidPredictiveBackSupport: 1
   defaultIsNativeResolution: 1
   macRetinaSupport: 1
-  runInBackground: 1
+  runInBackground: 0
   captureSingleScreen: 0
   muteOtherAudioSources: 0
   Prepare IOS For Recording: 0
@@ -727,10 +727,10 @@ PlayerSettings:
   webGLDebugSymbols: 0
   webGLEmscriptenArgs: 
   webGLModulesDirectory: 
-  webGLTemplate: APPLICATION:Default
+  webGLTemplate: PROJECT:JumpOrDie
   webGLAnalyzeBuildSize: 0
   webGLUseEmbeddedResources: 0
-  webGLCompressionFormat: 1
+  webGLCompressionFormat: 0
   webGLWasmArithmeticExceptions: 0
   webGLLinkerTarget: 1
   webGLThreadsSupport: 0
@@ -742,7 +742,25 @@ PlayerSettings:
   webGLMemoryGeometricGrowthStep: 0.2
   webGLMemoryGeometricGrowthCap: 96
   webGLPowerPreference: 2
-  scriptingDefineSymbols: {}
+  scriptingDefineSymbols:
+    Android: UNITY_MCP_READY;UNITY_MCP_DEPS_66
+    EmbeddedLinux: UNITY_MCP_READY;UNITY_MCP_DEPS_66
+    GameCoreScarlett: UNITY_MCP_READY;UNITY_MCP_DEPS_66
+    GameCoreXboxOne: UNITY_MCP_READY;UNITY_MCP_DEPS_66
+    LinuxHeadlessSimulation: UNITY_MCP_READY;UNITY_MCP_DEPS_66
+    Nintendo Switch: UNITY_MCP_READY;UNITY_MCP_DEPS_66
+    PS4: UNITY_MCP_READY;UNITY_MCP_DEPS_66
+    PS5: UNITY_MCP_READY;UNITY_MCP_DEPS_66
+    QNX: UNITY_MCP_READY;UNITY_MCP_DEPS_66
+    Server: UNITY_MCP_READY;UNITY_MCP_DEPS_66
+    Stadia: UNITY_MCP_READY;UNITY_MCP_DEPS_66
+    Standalone: UNITY_MCP_READY;UNITY_MCP_DEPS_66
+    VisionOS: UNITY_MCP_READY;UNITY_MCP_DEPS_66
+    WebGL: UNITY_MCP_READY;UNITY_MCP_DEPS_66
+    Windows Store Apps: UNITY_MCP_READY;UNITY_MCP_DEPS_66
+    XboxOne: UNITY_MCP_READY;UNITY_MCP_DEPS_66
+    iPhone: UNITY_MCP_READY;UNITY_MCP_DEPS_66
+    tvOS: UNITY_MCP_READY;UNITY_MCP_DEPS_66
   additionalCompilerArguments: {}
   platformArchitecture: {}
   scriptingBackend: {}
@@ -849,7 +867,7 @@ PlayerSettings:
   hmiLogStartupTiming: 0
   hmiCpuConfiguration: 
   apiCompatibilityLevel: 6
-  activeInputHandler: 0
+  activeInputHandler: 2
   windowsGamepadBackendHint: 0
   cloudProjectId: 
   framebufferDepthMemorylessMode: 0

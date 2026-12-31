@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#8fd1c2">
+    <title>{{{ PRODUCT_NAME }}}</title>
+    <style>
+        :root {
+            color-scheme: light;
+            background: #8fd1c2;
+        }
+
+        html,
+        body {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            overscroll-behavior: none;
+            background: #8fd1c2;
+        }
+
+        body {
+            touch-action: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        #unity-container {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100dvh;
+            overflow: hidden;
+        }
+
+        #unity-canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            outline: 0;
+            background: #8fd1c2;
+            touch-action: none;
+        }
+
+        #unity-loading {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: min(240px, 62vw);
+            transform: translate(-50%, -50%);
+            color: #17343a;
+            font: 600 14px/1.4 system-ui, sans-serif;
+            text-align: center;
+        }
+
+        #unity-progress-track {
+            height: 5px;
+            margin-top: 12px;
+            overflow: hidden;
+            border-radius: 3px;
+            background: rgba(23, 52, 58, 0.18);
+        }
+
+        #unity-progress-fill {
+            width: 0;
+            height: 100%;
+            background: #ff7554;
+            transition: width 120ms linear;
+        }
+
+        #unity-warning {
+            position: fixed;
+            z-index: 2;
+            top: max(12px, env(safe-area-inset-top));
+            left: 50%;
+            width: min(92vw, 600px);
+            transform: translateX(-50%);
+            color: #17343a;
+            font: 14px/1.4 system-ui, sans-serif;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <main id="unity-container">
+        <canvas id="unity-canvas" tabindex="-1" aria-label="{{{ PRODUCT_NAME }}}"></canvas>
+        <div id="unity-loading" aria-live="polite">
+            <div>Loading</div>
+            <div id="unity-progress-track"><div id="unity-progress-fill"></div></div>
+        </div>
+        <div id="unity-warning"></div>
+    </main>
+    <script>
+        const buildUrl = "Build";
+        const canvas = document.getElementById("unity-canvas");
+        const loading = document.getElementById("unity-loading");
+        const progressFill = document.getElementById("unity-progress-fill");
+        const warning = document.getElementById("unity-warning");
+        const config = {
+            dataUrl: buildUrl + "/{{{ DATA_FILENAME }}}",
+            frameworkUrl: buildUrl + "/{{{ FRAMEWORK_FILENAME }}}",
+            codeUrl: buildUrl + "/{{{ CODE_FILENAME }}}",
+            streamingAssetsUrl: "StreamingAssets",
+            companyName: "{{{ COMPANY_NAME }}}",
+            productName: "{{{ PRODUCT_NAME }}}",
+            productVersion: "{{{ PRODUCT_VERSION }}}",
+            matchWebGLToCanvasSize: true,
+            devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+            showBanner: (message, type) => {
+                warning.textContent = message;
+                warning.style.background = type === "error" ? "#ff7554" : "#ffe08a";
+                warning.style.padding = "8px 12px";
+            }
+        };
+
+        document.addEventListener("contextmenu", event => event.preventDefault());
+        document.addEventListener("touchmove", event => event.preventDefault(), { passive: false });
+        window.addEventListener("resize", () => {
+            canvas.style.width = "100%";
+            canvas.style.height = "100%";
+        });
+
+        const loader = document.createElement("script");
+        loader.src = buildUrl + "/{{{ LOADER_FILENAME }}}";
+        loader.onload = () => {
+            createUnityInstance(canvas, config, progress => {
+                progressFill.style.width = (progress * 100) + "%";
+            }).then(() => {
+                loading.style.display = "none";
+            }).catch(message => {
+                warning.textContent = message;
+                warning.style.background = "#ff7554";
+                warning.style.padding = "8px 12px";
+            });
+        };
+        document.body.appendChild(loader);
+    </script>
+</body>
+</html>
